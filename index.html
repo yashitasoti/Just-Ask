@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Just Ask: AI practice for beginners</title>
+<meta name="claude:search" content="A large-print practice page for older adults who have never used AI. You tap choices to build a request, see a pre-written example answer, change it, and copy the request to try in a real AI assistant. It covers a family message, a meal, a suspicious text and a doctor visit, writing your own request, building a first website, and a guide to which AI tool to use.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f6;--card:#fff;--ink:#10333d;--line:#9db8c0;--go:#ffc23d;--goink:#231a00;--slot:#fff0c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font-size:20px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c2229;--card:#143540;--ink:#eef7f9;--line:#52737d;--slot:#554611}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c2229;--card:#143540;--ink:#eef7f9;--line:#52737d;--slot:#554611}
+:root.big{font-size:25px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.5}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.8rem 0}
+h2{font-size:1.25rem;margin:1.4rem 0 .5rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;cursor:pointer;min-height:3rem;text-align:left}
+button:focus-visible{outline:4px solid var(--go);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--ink);border-width:4px;font-weight:700}
+button.go{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.list{display:grid;gap:.6rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.ask,.answer{background:var(--card);border-radius:.8rem;padding:1rem;white-space:pre-line}
+.ask{border-left:.5rem solid var(--go)}
+.ask mark{background:var(--slot);color:inherit;padding:0 .2rem}
+.top{justify-content:flex-end}
+textarea{font:inherit;width:100%;box-sizing:border-box;min-height:8rem;padding:.8rem;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.6rem}
+li{margin:.4rem 0}
+h1{letter-spacing:-.01em}
+.hero{display:flex;gap:1rem;align-items:center;background:#10545f;color:#fff;border-radius:1.2rem;padding:1.2rem;margin:.8rem 0}
+.hero h1{margin:0}.hero p{margin:.4rem 0 0}.hero svg{flex:none;width:4.5rem;height:4.5rem}
+h2{display:flex;align-items:center;gap:.5rem;margin-top:1.8rem}
+h2::before{content:"";width:.4rem;height:1.2em;border-radius:1rem;background:var(--go);flex:none}
+button{border-radius:1rem;box-shadow:0 3px 0 var(--line);transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:none}
+button[aria-pressed="true"]{background:var(--slot)}
+.tile{display:flex;align-items:center;gap:1rem;font-weight:700;width:100%}
+.ico{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--tint);font-size:1.6rem}
+.guide{display:flex;gap:1rem;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:1rem;margin:.7rem 0}
+body{background-image:radial-gradient(circle at 10% 5%,#ffc23d33,transparent 18rem),radial-gradient(circle at 95% 35%,#ff7da333,transparent 20rem),radial-gradient(circle at 15% 85%,#5ec8e533,transparent 20rem)}
+.hero{background:linear-gradient(135deg,#10545f,#6b3fa0)}
+.hero svg{animation:bob 3s ease-in-out infinite}
+.tile:hover .ico,.tile:focus-visible .ico{animation:wiggle .5s}
+.spark{position:fixed;pointer-events:none;font-size:1.4rem;z-index:20;animation:fly .9s ease-out forwards}
+@keyframes bob{50%{transform:translateY(-.4rem) rotate(4deg)}}
+@keyframes wiggle{30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero svg,.tile .ico{animation:none!important}.spark{display:none}}
+input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:.8rem;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.6rem}
+.guide b{display:block}.open{display:inline-flex;align-items:center;min-height:3rem;margin-top:.6rem;padding:0 1rem;border-radius:1rem;background:#10545f;color:#fff;font-weight:700;text-decoration:none}.open:focus-visible{outline:4px solid var(--go)}.guide strong{display:inline-block;background:var(--go);color:var(--goink);border-radius:2rem;padding:0 .7rem;margin:.3rem 0}
+.ask,.answer{border-radius:1rem;box-shadow:0 2px 10px #0002}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body><main>
+<div class="row top"><button id="size" aria-pressed="false">Bigger words</button><button id="say">Read aloud</button></div>
+<div id="app"></div>
+</main>
+<script>
+const T=[
+{name:"Write a message to family",start:"Write a short message to ",parts:[["Who is it for?",["my grandchild","my daughter or son","an old friend"]],["What is it about?",["their birthday","missing them","saying thank you"]],["How should it sound?",["warm","cheerful","simple"]]],join:["", " about ",". Make it sound ","."],
+ answer:p=>({"their birthday":"Happy birthday! I’m thinking of you today and hoping it’s full of good things.","missing them":"I’ve been thinking about you and I miss you. When can we have a chat?","saying thank you":"Thank you so much. What you did meant a lot to me."})[p[1]]+({warm:" With all my love.",cheerful:" Big hugs and a big smile!",simple:" Love from me."})[p[2]]},
+{name:"Cook with what I have",start:"Suggest an easy meal using ",parts:[["What is in your kitchen?",["eggs and bread","rice and vegetables","potatoes and cheese"]],["How much time?",["10 minutes","30 minutes"]],["Anything to keep in mind?",["less salt","soft to chew","cooking for one"]]],join:[""," in ",". Please keep in mind: ","."],
+ answer:p=>{const q=p[1]==="10 minutes";return({"eggs and bread":"Soft scrambled eggs on toast.\n1. Beat two eggs.\n2. Stir gently in a pan on low heat.\n3. Spoon over toast.","rice and vegetables":(q?"Quick vegetable rice, using rice that is already cooked.":"Vegetable rice.")+"\n1. Chop the vegetables small.\n2. Cook them until tender.\n3. "+(q?"Stir in the cooked rice and heat through.":"Add rice and water, cover and simmer."),"potatoes and cheese":"Cheesy potato.\n1. "+(q?"Prick a potato and microwave until soft.":"Boil or bake potatoes until soft.")+"\n2. Split open.\n3. Add cheese."})[p[0]]+"\n\n"+({"less salt":"Use pepper or herbs instead of salt.","soft to chew":"Cook until very soft and cut small. Skip hard crusts.","cooking for one":"This makes a small, single portion if you use a little of each."})[p[2]]}},
+{name:"Check a suspicious message",start:"I got a ",parts:[["How did it reach you?",["text message","email","phone call"]],["What did it want?",["money or gift cards","my password or a code","me to tap a link"]],["How did it make you feel?",["rushed","worried","unsure"]]],join:[""," asking for ",". I feel ",". Is it a scam, and what should I do?"],
+ answer:p=>"Be careful. This is a common sign of a scam, especially if it was unexpected.\n\n1. Don’t reply, pay, tap or share any code.\n2. Contact the company or person using a number you already know.\n3. Ask someone you trust to look with you.\n\nIf you already sent money or details, call your bank now."},
+{name:"Get ready for the doctor",start:"Help me list questions for my doctor about ",parts:[["What is the visit about?",["a regular check-up","my medicines","trouble sleeping"]],["How many questions?",["three","five"]],["What matters most?",["plain words","what to do next"]]],join:["",". Give me ",", and focus on ","."],
+ answer:p=>{const q={"a regular check-up":["Which checks or shots am I due for?","Has anything changed since last time?","What should I watch for at home?","Is my activity level right for me?","When should I come back?"],"my medicines":["What is each medicine for?","Do any of them clash with each other?","What side effects should I call about?","What if I miss one?","Do I still need all of them?"],"trouble sleeping":["What could be causing this?","Could any medicine affect my sleep?","What is safe to try first?","When should I worry?","Should I keep a sleep diary?"]}[p[0]];return q.slice(0,p[1]==="three"?3:5).map((x,i)=>(i+1)+". "+x).join("\n")+(p[2]==="plain words"?"\n\nAsk: “Can you say that in everyday words?”":"\n\nAsk: “What is my next step?”")}}
+];
+const M=[
+{name:"Plan a birthday lunch",weak:"Lunch ideas.",good:"I am planning a birthday lunch for my sister. Six people are coming and one cannot eat nuts. Please suggest three easy dishes in a short list."},
+{name:"Get help with my phone",weak:"Phone not working.",good:"I am new to smartphones. Please tell me how to make the words on my screen bigger. Give me one step at a time in plain words. My phone is an iPhone."},
+{name:"Understand a confusing letter",weak:"What is this letter?",good:"I got a letter about my electricity bill and I do not understand it. Please explain what these words mean in simple language and tell me what to ask the company: estimated reading, standing charge."},
+{name:"Something of my own",weak:"",good:""}];
+const C=[
+["What you want","Start with: please write, explain, suggest or help me…",/\b(write|explain|suggest|help|tell|give|make|list|plan|check|show|find|what|how)\b/i],
+["About you or who it is for","Add: I am… or It is for my…",/\b(i am|i'm|i’m|my|for)\b/i],
+["Details","Add names of things, numbers or what happened. Aim for 15 words or more.",null],
+["How the answer should look","Add: short, simple, step by step, a list, friendly…",/\b(short|simple|plain|steps?|list|friendly|warm|brief|slowly|big|examples?)\b/i]];
+let m=null;
+function own(){
+ btn("Back to the start",home,app);
+ el("h1","Ask in your own words");
+ el("p","Pick a practice. You can type, or tap the microphone on your keyboard and speak.");
+ const r=el("div","",app,"row");
+ M.forEach(x=>{const b=btn(x.name,()=>{m=x;draw()},r);b.setAttribute("aria-pressed",m===x)});
+ if(!m)return;
+ if(m.weak){el("h2","Make this request better");el("div",m.weak,app,"ask")}
+ el("h2","Your request");
+ const box=el("textarea");box.setAttribute("aria-label","Your request");box.value=m.text||"";
+ el("h2","Your helper checks four things");
+ const list=el("ul"),warn=el("p","");warn.setAttribute("role","status");
+ const check=()=>{const v=box.value;m.text=v;list.textContent="";C.forEach(([n,tip,re])=>{const ok=re?re.test(v):v.trim().split(/\s+/).length>=15;el("li",(ok?"✅ "+n:"⬜ "+n+". "+tip),list)});
+  warn.textContent=/\d{6,}|(\d[ -]?){9,}|password|\bpin\b/i.test(v)?"Stop: this may contain private information. Remove passwords, PINs and account or ID numbers.":""};
+ box.oninput=check;check();
+ el("p","This helper only looks for certain words. It can miss things, and it does not send your writing anywhere.");
+ if(m.good){const d=el("details");el("summary","Show me one good way to ask",d);el("div",m.good,d,"ask")}
+ el("h2","After the answer comes");
+ el("p","Keep talking. Try: “Explain that more simply”, “Give me another choice” or “What should I do first?”");
+ const out=el("p","");out.setAttribute("role","status");
+ btn("Copy my request",async()=>{if(!box.value.trim()){out.textContent="Write your request first.";return}try{await navigator.clipboard.writeText(box.value);out.textContent="Copied. Paste it into an AI assistant."}catch(e){box.select();out.textContent="Your words are selected. Press and hold to copy."}},app,"go");
+ app.appendChild(out);
+}
+const TINT=["#f9c9d4","#ffdca8","#cfc6f5","#bfe3f7"],ICON=["💌","🍲","🛡️","🩺"];
+function tile(icon,tint,text,fn,parent){const b=btn("",fn,parent,"tile");const i=el("span",icon,b,"ico");i.style.background=tint;i.style.color="#000";i.setAttribute("aria-hidden","true");el("span",text,b);return b}
+const G=[
+["✍️","Write a letter or message","Claude or ChatGPT","Good for drafting and changing the tone."],
+["📷","Ask about a photo, like a plant or a label","Gemini or ChatGPT","Take a picture and ask."],
+["📱","Get help with Gmail or an Android phone","Gemini","It is made by Google, like those."],
+["💻","Get help with Word, Outlook or Windows","Copilot","It is made by Microsoft. Help inside Word or Outlook costs money."],
+["📄","Understand a long letter","Claude","It handles documents well. Cover private numbers first."],
+["🔎","Check where an answer came from","Perplexity","It shows its sources. Open them to check."],
+["🎨","Make a poster or greeting card","Canva","It has ready-made designs."],
+["🧩","Make a simple app by describing it","Lovable or Claude","No coding needed to start."]];
+const URLS={Claude:"https://claude.ai",ChatGPT:"https://chatgpt.com",Gemini:"https://gemini.google.com",Copilot:"https://copilot.microsoft.com",Perplexity:"https://www.perplexity.ai",Canva:"https://www.canva.com",Lovable:"https://lovable.dev"};
+const W={kind:"a family recipe page",name:"",has:"a welcome message and three recipes",look:"big, easy-to-read letters and warm colors"};
+function site(){
+ btn("Back to the start",home,app);
+ el("h1","Build my first website");
+ el("p","A website is a page other people can open with a link. You describe it in words, and an AI writes the code for you.");
+ const out=el("div","",document.createDocumentFragment(),"ask"),make=()=>"Please make a simple one-page website. It is "+W.kind+(W.name.trim()?" called “"+W.name.trim()+"”":"")+". It should have "+W.has+". Use "+W.look+". It must work well on a phone. I am a beginner, so give me one file and explain in plain steps how to see it.";
+ const show=()=>out.textContent=make();
+ [["kind","1. What is it for?",["a family recipe page","a page about my garden","a page for my club or group","a page showing my art or crafts"]],["has","2. What goes on it?",["a welcome message and three recipes","a few photos with short captions","meeting times and news","a short story about me and my hobby"]],["look","3. How should it look?",["big, easy-to-read letters and warm colors","a calm, simple design","bright and cheerful colors"]]].forEach(([key,q,opts])=>{el("h2",q);const r=el("div","",app,"row");const all=opts.map(v=>{const b=btn(v,()=>{W[key]=v;all.forEach(x=>x.setAttribute("aria-pressed",x===b));show()},r);b.setAttribute("aria-pressed",W[key]===v);return b})});
+ el("h2","4. Give it a name (you can skip this)");
+ const n=el("input");n.type="text";n.value=W.name;n.setAttribute("aria-label","Website name");n.oninput=()=>{W.name=n.value;show()};
+ el("h2","Your instruction to the AI");app.appendChild(out);show();
+ const said=el("p","",document.createDocumentFragment());said.setAttribute("role","status");
+ btn("Copy my instruction",async()=>{try{await navigator.clipboard.writeText(make());said.textContent="Copied. Now open an AI tool below and paste it."}catch(e){said.textContent="Press and hold the instruction above to copy it."}},el("p"),"go");
+ app.appendChild(said);
+ const r=el("div","",app,"row");["Claude","Lovable"].forEach(x=>{const a=el("a","Open "+x+" ↗",r,"open");a.href=URLS[x];a.target="_blank";a.rel="noopener noreferrer"});
+ el("h2","Then ask for changes");
+ el("p","Say one change at a time, for example:");
+ const u=el("ul");["Make the letters bigger.","Change the background to light blue.","Add a section called Photos.","Something looks wrong. The words overlap on my phone. Please fix it."].forEach(x=>el("li",x,u));
+ el("h2","Put it online");
+ el("p","Ask the AI: “Explain, one step at a time, how to put this website online for free. Call the main file index.html.” Ask a family member to help the first time.");
+ el("p","Anyone may be able to see your website. Leave out your home address, birthday, passwords and other people’s photos without their permission.");
+}
+function guide(){
+ btn("Back to the start",home,app);
+ el("h1","Which helper should I use?");
+ el("p","Find what you want to do. Start with one helper. You don’t need them all.");
+ G.forEach(([i,task,tool,why],n)=>{const c=el("div","",app,"guide"),ic=el("span",i,c,"ico"),d=el("div","",c);ic.style.background=TINT[n%4];ic.style.color="#000";ic.setAttribute("aria-hidden","true");el("b",task,d);el("strong",tool,d);el("div",why,d);const r=el("div","",d,"row");tool.split(" or ").forEach(x=>{const k=el("a","Open "+x+" ↗",r,"open");k.href=URLS[x];k.target="_blank";k.rel="noopener noreferrer"})});
+ el("h2","Before you start");
+ el("p","Many have a free version with limits. Never share passwords, bank details or ID numbers.");
+ el("p","Suggestions as of December 2026, written with help from Claude, which is made by Anthropic. Tools and prices change.");
+}
+const $=id=>document.getElementById(id),app=$("app");
+let t=null,p=[],done=false,extra="";
+function el(tag,text,parent=app,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+function btn(text,fn,parent,cls){const b=el("button",text,parent,cls);b.onclick=fn;return b}
+function request(box){box.append(t.start);p.forEach((v,i)=>{if(v){el("mark",v,box);box.append(t.join[i+1])}else if(i===p.findIndex(x=>!x))box.append("…")})}
+function home(){t=null;m=null;draw();scrollTo(0,0)}
+function draw(focus){
+ window.speechSynthesis&&window.speechSynthesis.cancel();app.textContent="";
+ if(t==="own")return own();
+ if(t==="guide")return guide();
+ if(t==="site")return site();
+ if(!t){const h=el("div","",app,"hero");h.innerHTML='<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 12h46a6 6 0 016 6v24a6 6 0 01-6 6H30L16 60V48H8a6 6 0 01-6-6V18a6 6 0 016-6z" fill="#ffc23d"/><path d="M36 38h36a6 6 0 016 6v16a6 6 0 01-6 6h-4v10L56 66H36a6 6 0 01-6-6V44a6 6 0 016-6z" fill="#fff"/><g fill="#10545f"><circle cx="18" cy="30" r="4"/><circle cx="31" cy="30" r="4"/><circle cx="44" cy="30" r="4"/></g></svg>';const d=el("div","",h);el("h1","What would you like help with today?",d);el("p","You can’t break anything.",d);
+  el("h2","Level 1: tap to ask");const l=el("div","",app,"list");T.forEach((x,n)=>tile(ICON[n],TINT[n],x.name,()=>{t=x;p=x.parts.map(()=>"");done=false;extra="";draw();scrollTo(0,0)},l));
+  el("h2","Level 2: use your own words");tile("🗣️","#c4ead0","Practise writing my own request",()=>{t="own";draw();scrollTo(0,0)},el("div","",app,"list"));
+  el("h2","Make something");tile("🏡","#c4ead0","Build my first website",()=>{t="site";draw();scrollTo(0,0)},el("div","",app,"list"));el("h2","Guide");tile("🧭","#ffe58a","Which helper should I use?",()=>{t="guide";draw();scrollTo(0,0)},el("div","",app,"list"));return}
+ btn("Back to the start",home,app);
+ el("h1",t.name);
+ if(!done){t.parts.forEach(([q,o],i)=>{el("h2",q);const r=el("div","",app,"row");o.forEach(v=>{const b=btn(v,()=>{p[i]=v;draw([i,v])},r);b.setAttribute("aria-pressed",p[i]===v);if(focus&&focus[0]===i&&focus[1]===v)setTimeout(()=>b.focus({preventScroll:true}))})})}
+ el("h2","Your request");request(el("div","",app,"ask"));
+ if(extra)el("p",extra.trim());
+ if(!done){const b=btn(p.every(Boolean)?"Show me an answer":"Answer each question above first",()=>{done=true;draw();scrollTo(0,0)},el("p"),"go");b.disabled=!p.every(Boolean);return}
+ el("h2","Example answer");
+ let a=t.answer(p);
+ if(extra.includes("shorter"))a=a.split("\n").filter(Boolean).slice(0,3).join("\n")||a;
+ if(extra.includes("shorter"))a=a.split("\n").length>1?a:a.split(/(?<=[.!?])\s/).slice(0,2).join(" ");
+ if(extra.includes("next"))a+="\n\nNext step: pick one thing above and do it today. Ask me if any part is unclear.";
+ el("div",a,app,"answer");
+ el("p","This is a practice answer written in advance. A real AI will answer differently and can be wrong, so check anything important.");
+ el("h2","Not quite right? Just ask again");
+ const r=el("div","",app,"row");
+ btn("Make it shorter",()=>{extra=" Make it shorter.";draw()},r);
+ btn("Tell me what to do next",()=>{extra=" Tell me what to do next.";draw()},r);
+ el("h2","Try it for real");
+ el("p","Copy your request and paste it into an AI assistant. Never include passwords, bank details or ID numbers.");
+ const full=(t.start+p.map((v,i)=>v+t.join[i+1]).join(""))+extra;
+ const out=el("p","");out.setAttribute("role","status");
+ btn("Copy my request",async()=>{try{await navigator.clipboard.writeText(full);out.textContent="Copied."}catch(e){out.textContent="Press and hold to copy this: "+full}},app,"go");
+ app.appendChild(out);
+}
+$("size").onclick=e=>e.target.setAttribute("aria-pressed",document.documentElement.classList.toggle("big"));
+if(!window.speechSynthesis)$("say").remove();else $("say").onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance([...app.querySelectorAll("h1,h2,p,li,div.ask,div.answer,div.guide,button")].map(e=>e.textContent).join(". ")))};
+draw();
+let audio,sound=true;
+function tone(notes){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+i*.09;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+.18);o.connect(g);g.connect(audio.destination);o.start(s);o.stop(s+.2)})}catch(e){}}
+function burst(x,y){for(let i=0;i<10;i++){const s=el("span",["⭐","✨","🎉","💛"][i%4],document.body,"spark");s.setAttribute("aria-hidden","true");s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--x",(Math.random()*200-100)+"px");s.style.setProperty("--y",(Math.random()*-140-20)+"px");setTimeout(()=>s.remove(),900)}}
+const mute=btn("🔊 Sounds on",()=>{sound=!sound;mute.textContent=sound?"🔊 Sounds on":"🔇 Sounds off";tone([660])},document.querySelector(".top"));
+document.addEventListener("click",e=>{const k=e.target.closest("button,a");if(!k||k===mute||k.id==="say")return;const big=k.matches("a,.go");tone(big?[523,659,784]:[520]);if(big){const r=k.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}},true);
+</script></body></html>
